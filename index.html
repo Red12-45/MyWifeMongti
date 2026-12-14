@@ -226,9 +226,6 @@
   @keyframes pdark{from{opacity:0}to{opacity:1}}
   #portal.fadeslow{clip-path:none;background:#05020a;animation:pfadeslow 1.8s ease forwards}
   @keyframes pfadeslow{from{opacity:1}to{opacity:0}}
-  .scene.leaving{filter:blur(8px)}
-  .scene .r{filter:blur(8px)}
-  .scene.active .r{filter:none;transition:opacity .9s ease, transform .9s ease, filter 1s ease;transition-delay:var(--d,0s)}
 
   /* ---------- ring page entrance: a falling star becomes the box ---------- */
   .sstar{position:fixed;z-index:31;width:0;height:0;pointer-events:none;transform:rotate(var(--a))}
@@ -697,6 +694,7 @@ const CONFIG = {
 
 <script>
 /* ---------------- sky ---------------- */
+let quietSky = false;
 const sky = document.getElementById('sky'), sc = sky.getContext('2d');
 let W, H, DPR, stars = [], shoot = null;
 function resize(){
@@ -707,7 +705,8 @@ function resize(){
 function drawSky(t){
   sc.clearRect(0,0,W,H);
   for (const s of stars){ sc.globalAlpha = .35+.65*Math.abs(Math.sin(s.p + t/1000*s.s*.6)); sc.fillStyle='#fff'; sc.beginPath(); sc.arc(s.x,s.y,s.r,0,7); sc.fill(); }
-  if (!shoot && Math.random()<.004) shoot = {x:Math.random()*W*.7, y:Math.random()*H*.35, l:0};
+  if (quietSky) shoot = null;
+  else if (!shoot && Math.random()<.004) shoot = {x:Math.random()*W*.7, y:Math.random()*H*.35, l:0};
   if (shoot){ shoot.l += 9; const x=shoot.x+shoot.l, y=shoot.y+shoot.l*.45;
     const g = sc.createLinearGradient(x-90,y-40,x,y); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(1,'rgba(255,240,210,.9)');
     sc.globalAlpha=1; sc.strokeStyle=g; sc.lineWidth=2; sc.beginPath(); sc.moveTo(x-90,y-40); sc.lineTo(x,y); sc.stroke();
@@ -996,19 +995,25 @@ function go(i){
   old.classList.add('leaving'); old.classList.remove('active'); cur = i;
   dots.style.opacity = (i>0 && i<scenes.length-1) ? 1 : 0;
   [...dots.children].forEach((d,k)=>d.classList.toggle('on', k < i));
+  quietSky = ringPage;                 // no background shooting stars while her three stars fall (back on once the box lands)
   portal.className = ''; void portal.offsetWidth;
-  const style = lightBurst;
   if (ringPage){                       // the big moment: everything goes quiet and dark first
     portal.classList.add('dark'); Music.dip();
-  } else { style.in(x, y); Music.whoosh(); }
-  const swap = ringPage ? 1100 : (style.swap || 560);
-  setTimeout(()=>{
-    old.classList.remove('leaving');
-    setBg(key); sc.scrollTop = 0; sc.classList.add('active');
-    if (ringPage){ portal.className = ''; void portal.offsetWidth; portal.classList.add('fadeslow'); ringEntrance(sc); }
-    else style.out();
-  }, swap);
-  const h = HOOKS[key]; if (h) setTimeout(()=>h(sc), swap + (ringPage ? 5000 : 500));
+    setTimeout(()=>{ old.classList.remove('leaving'); setBg(key); sc.scrollTop = 0; sc.classList.add('active');
+      portal.className = ''; void portal.offsetWidth; portal.classList.add('fadeslow'); ringEntrance(sc); }, 1100);
+    setTimeout(()=>HOOKS.ask(sc), 6100);
+    return;
+  }
+  if (key === 'ch0'){                  // the one magical burst: stepping into the story
+    lightBurst.in(x, y); Music.whoosh();
+    setTimeout(()=>{ old.classList.remove('leaving'); setBg(key); sc.scrollTop = 0; sc.classList.add('active'); lightBurst.out(); }, 560);
+    setTimeout(()=>HOOKS[key] && HOOKS[key](sc), 1060);
+    return;
+  }
+  // every other page: the simple, soft fade
+  setBg(key); sc.scrollTop = 0;
+  setTimeout(()=>{ old.classList.remove('leaving'); sc.classList.add('active'); }, 520);
+  const h = HOOKS[key]; if (h) setTimeout(()=>h(sc), 900);
 }
 /* ---- the page transition: a soft burst of light from where she tapped ---- */
 const lightBurst = {
@@ -1030,7 +1035,7 @@ function ringEntrance(sc){
     const small = () => { sparkle(tx, ty, 26); Music.whoosh(); };
     shoot(-40, -40, tx, ty, small);
     setTimeout(()=>shoot(W+40, -40, tx, ty, small), 1300);
-    setTimeout(()=>shoot(W/2, -60, tx, ty, ()=>{ st.classList.add('landed'); sparkle(tx, ty, 70); heartBurst(tx, ty); Music.chime(); }), 2600);
+    setTimeout(()=>shoot(W/2, -60, tx, ty, ()=>{ st.classList.add('landed'); setTimeout(()=>quietSky=false, 1500); sparkle(tx, ty, 70); heartBurst(tx, ty); Music.chime(); }), 2600);
   }, 500);
 }
 document.querySelectorAll('.next').forEach(b => !['start','qnext','lift','wallback'].includes(b.id) && b.addEventListener('click', ()=>go(cur+1)));
