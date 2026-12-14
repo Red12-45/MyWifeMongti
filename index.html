@@ -227,11 +227,116 @@
   @keyframes fall{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(34px,28vh) rotate(90deg)}50%{transform:translate(-22px,56vh) rotate(200deg)}
     75%{transform:translate(28px,82vh) rotate(290deg)}100%{transform:translate(-8px,112vh) rotate(400deg)}}
 
+  /* ============ a different world behind every page ============ */
+  #bgs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  #sky{transition:opacity 1.8s ease}
+  .bg{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease;overflow:hidden}
+  .bg.on{opacity:1}
+  .bg:not(.on) *,.bg:not(.on){animation-play-state:paused!important}
+  .bg>*{position:absolute;display:block}
+  .bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 45%,rgba(6,3,16,.5) 100%)}
+  .scene h1,.scene h2,.scene p.lead,.scene .kicker,.scene .count{text-shadow:0 2px 16px rgba(12,5,28,.6)}
+  .wide{left:50%;transform:translateX(-50%);width:max(100%,1100px);height:auto;bottom:0}
+  @keyframes bgup{from{transform:translateY(0)}to{transform:translateY(-130vh)}}
+  @keyframes bgspin{to{transform:rotate(360deg)}}
+
+  /* intro · aurora over the night */
+  .bg-intro{background:radial-gradient(120% 80% at 50% 110%,#5a2350 0%,#2a1640 40%,#0b0820 80%)}
+  .aur{left:-30%;width:160%;height:38%;border-radius:50%;filter:blur(40px);mix-blend-mode:screen;opacity:.9;animation:aur 16s ease-in-out infinite alternate}
+  .a1{top:2%;background:linear-gradient(90deg,transparent,rgba(90,255,200,.55),rgba(180,110,255,.55),transparent)}
+  .a2{top:15%;background:linear-gradient(90deg,transparent,rgba(255,110,190,.45),rgba(110,190,255,.38),transparent);animation-duration:21s;animation-delay:-6s}
+  .a3{top:-8%;height:28%;background:linear-gradient(90deg,transparent,rgba(160,255,190,.26),transparent);animation-duration:27s;animation-delay:-12s}
+  @keyframes aur{0%{transform:translateX(-8%) rotate(-6deg) scaleY(.8)}50%{transform:translateX(6%) rotate(3deg) scaleY(1.25)}100%{transform:translateX(-2%) rotate(8deg) scaleY(.9)}}
+
+  /* hello · warm floating bokeh */
+  .bg-hello{background:linear-gradient(180deg,#140a2e 0%,#2c1245 45%,#5b2150 80%,#7a2e55 100%)}
+  .bok{bottom:-110px;border-radius:50%;background:radial-gradient(circle,rgba(255,220,170,.95),rgba(255,150,190,.35) 55%,transparent 70%);filter:blur(1.5px);animation:bgup linear infinite}
+
+  /* chapter one · café fairy lights */
+  .bg-ch0{background:radial-gradient(130% 90% at 50% 0%,#6b3420 0%,#3d1c18 45%,#1c0d10 100%)}
+  .lights{top:0;bottom:auto;width:max(100%,900px)}
+  .lights .wire{fill:none;stroke:#1a0c08;stroke-width:2}
+  .bulb{animation:bulb 3s ease-in-out infinite}
+  @keyframes bulb{50%{opacity:.45}}
+  .amb{border-radius:50%;background:radial-gradient(circle,rgba(255,190,110,.55),transparent 68%);filter:blur(3px);animation:amb 9s ease-in-out infinite alternate}
+  @keyframes amb{to{transform:translate(18px,-26px) scale(1.15)}}
+
+  /* chapter two · 2am city */
+  .bg-ch1{background:linear-gradient(180deg,#040716 0%,#0c1534 60%,#1d2756 100%)}
+  .crescent{top:9%;right:12%;width:110px;height:110px;border-radius:50%;box-shadow:inset -26px 12px 0 0 #fff2d0;filter:drop-shadow(0 0 26px rgba(255,236,190,.55));transform:rotate(-12deg)}
+  .city .win{fill:#ffd98a}
+  .city .blink{animation:win 9s steps(1) infinite}
+  @keyframes win{0%{opacity:1}62%{opacity:.08}84%{opacity:1}}
+
+  /* chapter three · golden hour */
+  .bg-ch2{background:linear-gradient(180deg,#1d0f35 0%,#3f1650 34%,#6e2458 60%,#a83a62 78%,#e8705e 90%,#ffb36a 100%)}
+  .sun{left:50%;bottom:6vh;width:min(150px,36vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(circle,#fff6cf 0%,#ffd88a 45%,#ff9a5a 100%);box-shadow:0 0 70px 26px rgba(255,170,90,.4);animation:sink 14s ease-in-out infinite alternate}
+  @keyframes sink{to{transform:translate(-50%,22px)}}
+  .hills{left:0;bottom:0;width:100%;height:24vh}
+  .bird{width:26px;height:12px;animation:fly linear infinite}
+  .bird path{fill:none;stroke:#2a0d2a;stroke-width:1.8;stroke-linecap:round;transform-origin:center;animation:flap .5s ease-in-out infinite alternate}
+  @keyframes fly{from{transform:translateX(-12vw)}to{transform:translateX(115vw)}}
+  @keyframes flap{to{transform:scaleY(-.4)}}
+
+  /* notice · fireflies in the meadow */
+  .bg-notice{background:linear-gradient(180deg,#0b1026 0%,#142040 50%,#1b2b3e 80%,#13202a 100%)}
+  .grass{transform-origin:50% 100%}
+  .grass g{animation:gsway 5s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
+  @keyframes gsway{from{transform:skewX(-3deg)}to{transform:skewX(4deg)}}
+  .ff{width:5px;height:5px;border-radius:50%;background:#f7ffb0;box-shadow:0 0 8px 3px rgba(220,255,120,.7),0 0 22px 8px rgba(200,255,100,.25);animation:ffmove ease-in-out infinite,ffblink ease-in-out infinite}
+  @keyframes ffmove{0%,100%{transform:translate(0,0)}25%{transform:translate(var(--a),var(--b))}50%{transform:translate(var(--c),var(--d))}75%{transform:translate(var(--b),var(--a))}}
+  @keyframes ffblink{0%,100%{opacity:.15}50%{opacity:1}}
+
+  /* quiz · iridescent bubbles */
+  .bg-quiz{background:radial-gradient(120% 100% at 15% 0%,#4b2a80,transparent 60%),radial-gradient(100% 80% at 90% 100%,#8a2f6e,transparent 60%),#241038}
+  .bub{bottom:-130px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.65) 0 6%,transparent 14%),
+      radial-gradient(circle,transparent 58%,rgba(160,220,255,.22) 66%,rgba(255,170,230,.35) 72%,rgba(255,240,180,.25) 76%,transparent 78%);
+    animation:bub linear infinite}
+  @keyframes bub{0%{transform:translate(0,0)}25%{transform:translate(var(--w),-32vh)}50%{transform:translate(0,-64vh)}75%{transform:translate(calc(var(--w)*-1),-96vh)}100%{transform:translate(0,-135vh)}}
+
+  /* jar · glowing hearts by lamplight */
+  .bg-jar{background:radial-gradient(90% 55% at 50% 0%,rgba(255,190,120,.4),transparent 70%),linear-gradient(180deg,#341626 0%,#55203a 55%,#74293b 100%)}
+  .lh{bottom:-60px;line-height:1;animation:lh linear infinite}
+  @keyframes lh{0%{transform:translate(0,0) rotate(-10deg);opacity:0}10%{opacity:1}50%{transform:translate(var(--w),-60vh) rotate(10deg)}90%{opacity:.8}100%{transform:translate(0,-125vh) rotate(-8deg);opacity:0}}
+
+  /* pause · a spotlight and a heartbeat */
+  .bg-pause{background:radial-gradient(circle at 50% 42%,#2e1026 0%,#12071a 55%,#050208 100%)}
+  .spot{left:0;right:0;top:-5%;height:100%;clip-path:polygon(43% 0,57% 0,88% 100%,12% 100%);
+    background:linear-gradient(180deg,rgba(255,210,225,.16),rgba(255,210,225,.03) 75%,transparent);filter:blur(10px);animation:spot 6s ease-in-out infinite alternate}
+  @keyframes spot{to{opacity:.6}}
+  .pring{left:var(--cx,50%);top:var(--cy,40%);width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;
+    border:2px solid rgba(255,120,165,.55);box-shadow:0 0 24px rgba(255,100,150,.35),inset 0 0 24px rgba(255,100,150,.2);animation:pring 3.3s ease-out infinite}
+  @keyframes pring{0%{transform:scale(.3);opacity:0}8%{opacity:1}100%{transform:scale(6);opacity:0}}
+
+  /* ask · sky lanterns over the lake */
+  .bg-ask{background:linear-gradient(180deg,#07051a 0%,#170b2e 45%,#3a1636 76%,#5a2238 82%,#120818 100%)}
+  .lan{border-radius:42% 42% 30% 30%/30% 30% 55% 55%;background:linear-gradient(180deg,#ffe0a0 0%,#ff9d4a 60%,#d4552a 100%);
+    box-shadow:0 0 18px 6px rgba(255,160,80,.5),0 0 60px 18px rgba(255,130,70,.18);animation:lan linear infinite}
+  .lan::after{content:'';position:absolute;left:30%;right:30%;bottom:8%;height:22%;border-radius:50%;background:#fff6d0;filter:blur(2px)}
+  @keyframes lan{0%{transform:translate(0,0);opacity:0}8%{opacity:1}50%{transform:translate(var(--w),-45vh)}85%{opacity:.85}100%{transform:translate(calc(var(--w)*-.5),-95vh);opacity:0}}
+  .lake{left:0;right:0;bottom:0;height:18%;background:linear-gradient(180deg,#24102c,#0a0410)}
+  .lake::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,170,100,.1) 0 1px,transparent 1px 7px);
+    -webkit-mask:radial-gradient(60% 100% at 50% 0%,#000,transparent);mask:radial-gradient(60% 100% at 50% 0%,#000,transparent);animation:shim 4s linear infinite}
+  @keyframes shim{to{background-position:0 14px}}
+
+  /* finale · sunrise rays and gold glitter */
+  .bg-yay{background:radial-gradient(90% 60% at 50% 0%,rgba(255,205,150,.6),transparent 70%),linear-gradient(180deg,#7a2f6e 0%,#4a1a5c 45%,#1e0b30 100%)}
+  .rays2{left:50%;top:-100vmax;width:200vmax;height:200vmax;margin-left:-100vmax;
+    background:repeating-conic-gradient(from 0deg,rgba(255,236,200,.13) 0 5deg,transparent 5deg 15deg);
+    -webkit-mask:radial-gradient(circle,#000 8%,transparent 55%);mask:radial-gradient(circle,#000 8%,transparent 55%);animation:bgspin 90s linear infinite}
+  .glit{width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px 2px rgba(255,220,130,.8);animation:glit linear infinite}
+  @keyframes glit{0%{transform:translateY(-10vh);opacity:0}15%{opacity:1}50%{opacity:.3}70%{opacity:1}100%{transform:translateY(110vh);opacity:0}}
+
+  @media (prefers-reduced-motion:reduce){ .bg *{animation:none!important} }
+
   .floatheart{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear forwards}
   @keyframes rise{to{transform:translateY(-115vh) rotate(var(--rr));opacity:.1}}
 </style>
 </head>
 <body>
+<div id="bgs"></div>
 <canvas id="sky"></canvas>
 <canvas id="fx"></canvas>
 <button id="mute" aria-label="Toggle music">♪</button>
@@ -616,10 +721,81 @@ async function type(el, text, speed=55){
 }
 const showNext = sc => { const b = sc.querySelector('.next'); if (b) b.hidden = false; };
 
+/* ---------------- a different world behind every page ---------------- */
+const R = (a,b) => a + Math.random()*(b-a);
+const many = (n,f) => Array.from({length:n}, (_,i) => f(i)).join('');
+const BG = {};
+function layer(key, html){ const d = document.createElement('div'); d.className = 'bg bg-'+key; d.innerHTML = html; $('#bgs').appendChild(d); BG[key] = d; }
+const STARS = {intro:1, hello:.55, ch0:0, ch1:1, ch2:.3, notice:.6, quiz:.3, jar:.12, pause:.2, ask:1, yay:.25};
+
+layer('intro', '<i class="aur a1"></i><i class="aur a2"></i><i class="aur a3"></i>');
+
+layer('hello', many(20, () => { const s = R(16,95);
+  return `<i class="bok" style="left:${R(-5,100)}%;width:${s}px;height:${s}px;opacity:${R(.25,.75).toFixed(2)};animation-duration:${R(16,32)}s;animation-delay:-${R(0,32)}s"></i>`; }));
+
+(function(){ // café garlands
+  const g = (y0,sag,n) => { let s = `<path class="wire" d="M-20 ${y0} Q500 ${y0+sag*2} 1020 ${y0}"/>`;
+    for (let i=1;i<n;i++){ const t=i/n, u=1-t, x=u*u*-20+2*u*t*500+t*t*1020, y=u*u*y0+2*u*t*(y0+sag*2)+t*t*y0+7;
+      const c = ['#fff3c4','#ffd27a','#ffc4d6'][i%3];
+      s += `<g class="bulb" style="animation-duration:${R(2.4,5).toFixed(1)}s;animation-delay:-${R(0,5).toFixed(1)}s"><circle cx="${x}" cy="${y}" r="22" fill="url(#bglow)"/><circle cx="${x}" cy="${y}" r="4.5" fill="${c}"/></g>`; }
+    return s; };
+  layer('ch0', `<svg class="wide lights" viewBox="0 0 1000 260"><defs><radialGradient id="bglow"><stop offset="0" stop-color="#ffd690" stop-opacity=".8"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient></defs>${g(20,60,15)}${g(110,55,12)}</svg>`
+    + many(12, () => { const s = R(60,180); return `<i class="amb" style="left:${R(-10,95)}%;top:${R(30,95)}%;width:${s}px;height:${s}px;opacity:${R(.3,.8).toFixed(2)};animation-delay:-${R(0,9)}s"></i>`; }));
+})();
+
+(function(){ // 2am skyline
+  let x = 0, s = '';
+  while (x < 1200){ const w = R(40,95), h = R(60,210), top = 260-h;
+    s += `<rect x="${x}" y="${top}" width="${w}" height="${h+4}" fill="#060918"/>`;
+    for (let yy = top+12; yy < 248; yy += 16) for (let xx = x+7; xx < x+w-9; xx += 13)
+      if (Math.random() < .28) s += Math.random() < .35
+        ? `<rect class="win blink" x="${xx}" y="${yy}" width="6" height="8" style="animation-duration:${R(6,16).toFixed(1)}s;animation-delay:-${R(0,16).toFixed(1)}s"/>`
+        : `<rect class="win" x="${xx}" y="${yy}" width="6" height="8" opacity="${R(.35,.9).toFixed(2)}"/>`;
+    x += w + R(0,6); }
+  layer('ch1', `<i class="crescent"></i><svg class="wide city" viewBox="0 0 1200 260">${s}</svg>`);
+})();
+
+layer('ch2', `<i class="sun"></i>
+  <svg class="hills" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 120 C150 70 300 90 450 110 S750 60 900 95 S1100 80 1200 100 V200 H0Z" fill="#5a1f4a"/><path d="M0 150 C200 110 350 140 520 150 S850 110 1000 140 S1150 130 1200 135 V200 H0Z" fill="#2a0d2a"/></svg>`
+  + many(6, () => `<svg class="bird" viewBox="0 0 26 12" style="left:0;top:${R(12,42)}%;animation-duration:${R(20,34)}s;animation-delay:-${R(0,34)}s;scale:${R(.6,1.3).toFixed(2)}"><path d="M1 8 Q7 1 13 8 Q19 1 25 8" style="animation-duration:${R(.35,.6).toFixed(2)}s"/></svg>`));
+
+(function(){ // meadow + fireflies
+  const blades = (n,col,delay) => { let s = '';
+    for (let i=0;i<n;i++){ const x = i*(1200/n)+R(-2,2), h = R(25,85), b = R(-16,16);
+      s += `<path d="M${x-2.6} 120 Q${x+b*.4} ${120-h*.6} ${x+b} ${120-h} Q${x+b*.3} ${120-h*.5} ${x+2.6} 120Z"/>`; }
+    return `<g fill="${col}" style="animation-delay:${delay}s">${s}</g>`; };
+  layer('notice', `<svg class="wide grass" viewBox="0 0 1200 120">${blades(160,'#16283a',-2)}${blades(230,'#081219',0)}</svg>`
+    + many(30, () => `<i class="ff" style="left:${R(2,98)}%;top:${R(25,96)}%;--a:${R(-70,70)|0}px;--b:${R(-70,70)|0}px;--c:${R(-70,70)|0}px;--d:${R(-70,70)|0}px;animation-duration:${R(9,18).toFixed(1)}s,${R(1.8,4).toFixed(1)}s;animation-delay:-${R(0,18).toFixed(1)}s,-${R(0,4).toFixed(1)}s"></i>`));
+})();
+
+layer('quiz', many(15, () => { const s = R(30,115);
+  return `<i class="bub" style="left:${R(-5,95)}%;width:${s}px;height:${s}px;--w:${R(-40,40)|0}px;animation-duration:${R(15,28).toFixed(1)}s;animation-delay:-${R(0,28).toFixed(1)}s"></i>`; }));
+
+layer('jar', many(18, () => { const c = ['#ff8fb1','#ffd27a','#ff6f91','#ffb3c9'][Math.random()*4|0];
+  return `<i class="lh" style="left:${R(0,96)}%;font-size:${R(14,46)|0}px;color:${c};text-shadow:0 0 14px ${c},0 0 30px ${c};opacity:.85;--w:${R(-50,50)|0}px;animation-duration:${R(14,26).toFixed(1)}s;animation-delay:-${R(0,26).toFixed(1)}s">♥</i>`; }));
+
+layer('pause', '<i class="spot"></i>' + many(3, i => `<i class="pring" style="animation-delay:-${(i*1.1).toFixed(1)}s"></i>`));
+
+layer('ask', many(18, () => { const s = R(9,34), near = (s-9)/25;
+  return `<i class="lan" style="left:${R(2,95)}%;bottom:${R(16,22)}%;width:${s}px;height:${s*1.3}px;--w:${R(-60,60)|0}px;opacity:${(.5+near*.5).toFixed(2)};filter:blur(${((1-near)*1.2).toFixed(1)}px);animation-duration:${(46-near*20).toFixed(1)}s;animation-delay:-${R(0,46).toFixed(1)}s"></i>`; })
+  + '<i class="lake"></i>');
+
+layer('yay', '<i class="rays2"></i>' + many(40, () =>
+  `<i class="glit" style="left:${R(0,100)}%;top:0;animation-duration:${R(9,20).toFixed(1)}s;animation-delay:-${R(0,20).toFixed(1)}s;scale:${R(.5,1.4).toFixed(2)}"></i>`));
+
+function setBg(key){
+  for (const k in BG) BG[k].classList.toggle('on', k === key);
+  sky.style.opacity = STARS[key] ?? 1;
+  if (key === 'pause') setTimeout(() => { const b = document.querySelector('[data-s="pause"] .beat').getBoundingClientRect();
+    if (b.width) { BG.pause.style.setProperty('--cx', (b.left+b.width/2)+'px'); BG.pause.style.setProperty('--cy', (b.top+b.height/2)+'px'); } }, 1500);
+}
+setBg('intro');
+
 let cur = 0;
 const dots = $('#dots'); scenes.slice(1,-1).forEach(()=>dots.appendChild(document.createElement('i')));
 function go(i){
   scenes[cur].classList.remove('active'); cur = i; const sc = scenes[i];
+  setBg(sc.dataset.s);
   sc.scrollTop = 0; sc.style.transform = 'translateY(24px) scale(.985)';
   setTimeout(()=>{ sc.style.transform = ''; sc.classList.add('active'); }, 520);
   dots.style.opacity = (i>0 && i<scenes.length-1) ? 1 : 0;
