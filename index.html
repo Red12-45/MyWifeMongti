@@ -87,6 +87,17 @@
   .jar{border:0;background:none;cursor:pointer;width:170px;margin:10px 0 0;transition:transform .2s}
   .jar:active{transform:scale(.94) rotate(-4deg)}
   .jar.shake{animation:shake .5s}
+  #jemo text{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .2s}
+  #jemo text.gone{opacity:0}
+  #jemo text.hop{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
+  #jemo text.back{animation:popin .5s cubic-bezier(.3,1.7,.5,1) backwards}
+  @keyframes hop{30%{transform:translateY(-9px) scale(1.15,.9)}60%{transform:translateY(0) scale(.92,1.1)}}
+  @keyframes popin{0%{transform:scale(0)}100%{transform:none}}
+  .flyemo{position:fixed;z-index:40;pointer-events:none;line-height:1;transform:translate(-50%,-50%);
+    animation:flyout 1.1s cubic-bezier(.2,.8,.3,1) forwards}
+  @keyframes flyout{0%{transform:translate(-50%,-50%) scale(1)}
+    35%{transform:translate(calc(-50% + var(--dx)*.5),calc(-50% + var(--dy))) scale(2.4) rotate(var(--rot));opacity:1}
+    100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)*1.6)) scale(1.4) rotate(calc(var(--rot)*2));opacity:0}}
   @keyframes shake{25%{transform:rotate(-7deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
   .slip{margin-top:18px;background:#fff4e0;color:#5a2a40;font-family:var(--hand);font-size:25px;line-height:1.2;
     padding:16px 20px;border-radius:6px;max-width:min(86vw,330px);box-shadow:0 12px 30px rgba(0,0,0,.35);
@@ -284,7 +295,7 @@
     <svg viewBox="0 0 160 190"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient></defs>
       <rect x="45" y="6" width="70" height="20" rx="5" fill="#d9a066"/><rect x="40" y="22" width="80" height="10" rx="4" fill="#b97f4a"/>
       <path d="M38 34 Q22 50 22 80 L22 160 Q22 182 46 182 L114 182 Q138 182 138 160 L138 80 Q138 50 122 34 Z" fill="url(#g)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
-      <g font-size="20"><text x="40" y="170">💌</text><text x="78" y="168">💗</text><text x="104" y="170">💛</text><text x="54" y="145">💖</text><text x="90" y="142">💌</text><text x="36" y="118">💛</text><text x="74" y="115">💗</text><text x="102" y="120">💖</text><text x="58" y="92">💌</text></g>
+      <g font-size="20" id="jemo"><text x="40" y="170">💌</text><text x="78" y="168">💗</text><text x="104" y="170">💛</text><text x="54" y="145">💖</text><text x="90" y="142">💌</text><text x="36" y="118">💛</text><text x="74" y="115">💗</text><text x="102" y="120">💖</text><text x="58" y="92">💌</text></g>
     </svg>
   </button>
   <p class="count" id="jcount">tap the jar</p>
@@ -667,6 +678,20 @@ const HOOKS = {
     let k = 0; const jar=$('#jar'), slip=$('#slip');
     jar.onclick=()=>{
       jar.classList.remove('shake'); void jar.offsetWidth; jar.classList.add('shake');
+      // one emoji pops out of the jar, the rest bounce
+      const emos = [...document.querySelectorAll('#jemo text')];
+      let left = emos.filter(t=>!t.classList.contains('gone'));
+      if (!left.length){ emos.forEach((t,i)=>{ t.classList.remove('gone','back'); void t.getBBox(); t.style.animationDelay=(i*.05)+'s'; t.classList.add('back'); }); left = emos; }
+      const pick = left.reduce((a,b)=> (+a.getAttribute('y') < +b.getAttribute('y') ? a : b)); // the top one comes out first
+      const r = pick.getBoundingClientRect(), fly = document.createElement('div');
+      fly.className='flyemo'; fly.textContent=pick.textContent; fly.style.fontSize=r.height+'px';
+      fly.style.left=(r.left+r.width/2)+'px'; fly.style.top=(r.top+r.height/2)+'px';
+      fly.style.setProperty('--dx',(Math.random()*160-80)+'px'); fly.style.setProperty('--dy',(-90-Math.random()*60)+'px');
+      fly.style.setProperty('--rot',(Math.random()*40-20)+'deg');
+      document.body.appendChild(fly); setTimeout(()=>fly.remove(),1200);
+      pick.classList.add('gone');
+      const jr = jar.getBoundingClientRect(); sparkle(jr.left+jr.width/2, jr.top+jr.height*.12, 22);
+      left.filter(t=>t!==pick).forEach(t=>{ t.classList.remove('hop'); void t.getBBox(); t.style.animationDelay=(Math.random()*.15)+'s'; t.classList.add('hop'); });
       slip.style.visibility='visible'; slip.classList.remove('pop'); void slip.offsetWidth; slip.classList.add('pop');
       slip.textContent = CONFIG.reasons[k % CONFIG.reasons.length]; k++;
       $('#jcount').textContent = k < CONFIG.reasons.length ? `reason ${k} of way too many` : 'the jar is never actually empty 💗';
