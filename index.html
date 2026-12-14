@@ -339,6 +339,8 @@
   .slip{gap:14px;text-align:left}
   .slip .mini{transform:rotate(-5deg);padding:4px 4px 10px}
   .slip .mini img{width:74px;height:74px}
+  .letter .lend{width:min(60%,190px);margin:16px auto 6px;padding:7px 7px 22px;transform:rotate(-3deg)}
+  .letter .lend img{width:100%;height:auto;aspect-ratio:3/4;object-position:50% 62%}
   .lphoto{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 50%;border-radius:4px;margin-bottom:14px;box-shadow:0 6px 16px rgba(60,20,40,.25)}
   #wall{position:fixed;inset:0;z-index:45;overflow-y:auto;overflow-x:hidden;text-align:center;padding:64px 16px 60px;
     background:radial-gradient(120% 80% at 50% 0%,rgba(122,47,110,.96),rgba(30,11,48,.98) 70%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s,visibility .8s}
@@ -513,7 +515,7 @@ const CONFIG = {
   herName: "Sunshine",
   from: "Me",
   chapters: [
-    { kicker:"chapter one", title:"The day we met", caption:"my favourite view 🌊", art:"cafe", photo:"photos/lake.jpg", pos:"50% 45%", rot:"-3deg",
+    { kicker:"chapter one", title:"The day we met", caption:"that day ☕", art:"cafe", photo:"photos/cafe1.jpg", pos:"42% 40%", rot:"-3deg",
       text:"I walked in thinking it was a normal day. Then you laughed at something across the room and suddenly it… wasn't." },
     { kicker:"chapter two", title:"2am conversations", caption:"“just 5 more minutes” 🌙", art:"moon", photo:"photos/call.jpg", pos:"50% 62%", rot:"2.5deg",
       text:"We said goodnight like four times. Neither of us hung up. Those were my favourite hours of the day." },
@@ -544,10 +546,10 @@ const CONFIG = {
     "Because you're you. That's the whole reason."
   ],
   noticePhotos: ["photos/t/smile.jpg","photos/t/excited.jpg","photos/t/sleepy3.jpg"],
-  reasonPhotos: ["photos/t/garden.jpg","photos/t/laugh.jpg","photos/t/balcony.jpg","photos/t/bear.jpg","photos/t/glasses.jpg","photos/t/sleepy4.jpg","photos/t/white.jpg","photos/t/sleepy2.jpg"],
+  reasonPhotos: ["photos/t/garden.jpg","photos/t/laugh.jpg","photos/t/balcony.jpg","photos/t/bear.jpg","photos/t/cafe2.jpg","photos/t/sleepy4.jpg","photos/t/white.jpg","photos/t/sleepy2.jpg"],
   letterPhoto: "photos/t/card.jpg",
-  wall: [ ["us","us ✌️"],["smile","this smile"],["lake","first look"],["garden","pretty in pink"],["laugh","that laugh"],
-          ["call","2am again"],["white","unfair, honestly"],["sleepy2","good morning"],["bear","you + bear"],["balcony","model behaviour"],
+  wall: [ ["mirror","us 🤍","50% 72%"],["us","golden hour"],["smile","this smile"],["cafe1","our café date"],["garden","pretty in pink"],["laugh","that laugh"],
+          ["call","2am again"],["cafe2","✌️ + ✌️"],["sleepy2","good morning"],["bear","you + bear"],
           ["excited","so excited"],["glasses","rich girl era"],["sleepy3","cosy"],["card","special delivery"],["sleepy1","5 more minutes"],["sleepy4","sleepy head"] ],
   wallEnd: ["sky","to infinity ✌️"],
   letter: [
@@ -972,8 +974,7 @@ const HOOKS = {
       $('#env').style.display='none'; const L=$('#letter'); L.style.display='block';
       L.innerHTML = (CONFIG.letterPhoto ? `<img class="lphoto" src="${CONFIG.letterPhoto}" alt="">` : '') + CONFIG.letter.map(p=>`<p>${p}</p>`).join('') +
         `<p class="sig">— ${CONFIG.from} 💗</p>
-         <div class="ticket"><div class="main"><b>admit one · valid forever</b><span>Our first official date</span><b style="margin-top:6px">you pick the place, I bring the snacks</b></div><div class="stub">no. 001</div></div>
-         <p style="text-align:center;font-size:18px;opacity:.6;margin-top:10px">(screenshot this. it's legally binding.)</p>
+         <span class="mini lend"><img src="photos/t/mirror.jpg" alt=""></span>
          <p style="text-align:center"><button class="next" id="wallbtn" style="margin-top:14px">one last thing… 📸</button></p>`;
       $('#wallbtn').onclick = openWall;
       fireworksOn = false; setTimeout(()=>fireworksOn=true, 9000);
@@ -985,8 +986,8 @@ const HOOKS = {
 function openWall(){
   const wall = $('#wall'), board = $('#board');
   if (!board.children.length){
-    const card = ([f,cap], i, big) => `<button class="pol${big?' big':''}" style="--rot:${big?-2:(Math.random()*14-7).toFixed(1)}deg;--dx:${(Math.random()*16-8).toFixed(0)}px;animation-delay:${(.25+i*.12).toFixed(2)}s" data-full="photos/${f}.jpg" data-cap="${cap}">
-      <img src="photos/t/${f}.jpg" alt="" loading="lazy"><span>${cap}</span></button>`;
+    const card = ([f,cap,pos], i, big) => `<button class="pol${big?' big':''}" style="--rot:${big?-2:(Math.random()*14-7).toFixed(1)}deg;--dx:${(Math.random()*16-8).toFixed(0)}px;animation-delay:${(.25+i*.12).toFixed(2)}s" data-full="photos/${f}.jpg" data-cap="${cap}">
+      <img src="photos/t/${f}.jpg" alt="" loading="lazy"${pos?` style="object-position:${pos}"`:''}><span>${cap}</span></button>`;
     board.innerHTML = CONFIG.wall.map((w,i)=>card(w,i)).join('') + card(CONFIG.wallEnd, CONFIG.wall.length+2, true);
     board.querySelectorAll('.pol').forEach(b => b.onclick = () => {
       const lb = $('#lb'); lb.querySelector('img').src = b.dataset.full; lb.querySelector('p').textContent = b.dataset.cap;
