@@ -166,6 +166,60 @@
   #veil.open .veil-text{opacity:0;transform:scale(.94)}
   #veil.gone{display:none}
 
+  /* ---------- the heart lock ---------- */
+  #lock{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+    background:radial-gradient(120% 80% at 50% 100%,#5a2350 0%,#2a1640 45%,#0b0820 85%);transition:opacity 1.3s ease, transform 1.3s ease}
+  #lock.open{opacity:0;transform:scale(1.1);pointer-events:none}
+  #lock.gone{display:none}
+  .heartlock{width:130px;overflow:visible;filter:drop-shadow(0 0 24px rgba(255,120,170,.55));animation:float 4s ease-in-out infinite;margin-bottom:22px;transition:filter .6s, transform .6s}
+  .heartlock .shackle{transform-box:view-box;transform-origin:82px 60px;transition:transform .8s cubic-bezier(.3,1.6,.5,1)}
+  #lock.unlocked .shackle{transform:translateY(-12px) rotate(-30deg)}
+  #lock.unlocked .heartlock{animation:none;transform:scale(1.15);filter:drop-shadow(0 0 50px rgba(255,210,225,1))}
+  .lockbox.shake{animation:shake .5s}
+  #lock h1{font-size:clamp(28px,7vw,46px);max-width:14ch}
+  #lockform{display:flex;align-items:center;gap:10px;margin-top:28px;border-bottom:2px solid rgba(255,210,122,.55);padding:4px 4px 6px 10px;width:min(80vw,300px)}
+  #pw{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font-family:var(--hand);font-size:28px;text-align:center}
+  #pw::placeholder{color:rgba(255,246,238,.4)}
+  #lockform button{border:0;width:44px;height:44px;flex:0 0 auto;border-radius:50%;font-size:20px;cursor:pointer;
+    background:linear-gradient(135deg,#ffd27a,#ff8fb1);box-shadow:0 0 18px rgba(255,143,177,.5)}
+  .lockmsg{font-family:var(--hand);font-size:24px;color:var(--rose);margin-top:16px;min-height:1.3em}
+  .flyemo.top{z-index:61}
+
+  /* ---------- page transition: a burst of light from where she tapped ---------- */
+  #portal{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;--x:50%;--y:50%;
+    background:radial-gradient(circle at var(--x) var(--y),#fffaf0 0,#ffe0ea 10%,rgba(255,170,205,.94) 26%,rgba(176,90,160,.93) 48%,rgba(40,18,62,.97) 78%);
+    clip-path:circle(0 at var(--x) var(--y))}
+  #portal.grow{opacity:1;animation:pgrow .52s cubic-bezier(.65,0,.35,1) forwards}
+  @keyframes pgrow{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
+  #portal.fade{clip-path:none;animation:pfade .9s ease-out forwards}
+  @keyframes pfade{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.15)}}
+  #portal::after{content:'';position:absolute;left:var(--x);top:var(--y);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
+    border:2px solid rgba(255,244,220,.95);box-shadow:0 0 30px rgba(255,220,200,.9);opacity:0}
+  #portal.fade::after{animation:pring2 .9s ease-out forwards}
+  @keyframes pring2{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(28)}}
+  #portal.dark{clip-path:none;background:#05020a;animation:pdark .9s ease forwards}
+  @keyframes pdark{from{opacity:0}to{opacity:1}}
+  #portal.fadeslow{clip-path:none;background:#05020a;animation:pfadeslow 1.8s ease forwards}
+  @keyframes pfadeslow{from{opacity:1}to{opacity:0}}
+  .scene.leaving{filter:blur(8px)}
+  .scene .r{filter:blur(8px)}
+  .scene.active .r{filter:none;transition:opacity .9s ease, transform .9s ease, filter 1s ease;transition-delay:var(--d,0s)}
+
+  /* ---------- ring page entrance: a falling star becomes the box ---------- */
+  #fallstar{position:fixed;left:var(--x,50%);top:-30px;z-index:31;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;pointer-events:none;opacity:0;
+    box-shadow:0 0 12px 4px #fff,0 0 34px 12px rgba(255,210,150,.85)}
+  #fallstar::after{content:'';position:absolute;left:4px;bottom:6px;width:2px;height:140px;background:linear-gradient(transparent,rgba(255,255,255,.9))}
+  #fallstar.go{animation:starfall 1.1s cubic-bezier(.55,0,.85,1) forwards}
+  @keyframes starfall{0%{opacity:1;transform:translateY(0)}92%{opacity:1}100%{opacity:0;transform:translateY(var(--ty))}}
+  .boxdrop{position:absolute;inset:0;opacity:0;transform:scale(0);perspective:800px}
+  .ringstage.landed .boxdrop{animation:boxpop 1.1s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes boxpop{0%{opacity:0;transform:scale(0) rotate(-14deg)}50%{opacity:1}100%{opacity:1;transform:none}}
+  .beam{position:absolute;left:50%;bottom:24px;width:320px;height:130vh;margin-left:-160px;z-index:0;pointer-events:none;
+    clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);background:linear-gradient(180deg,transparent,rgba(255,235,205,.1) 45%,rgba(255,225,190,.3));
+    filter:blur(5px);opacity:0;transition:opacity 1.8s ease}
+  .ringstage.landed .beam{opacity:1}
+  .ringstage:not(.landed) .taphint{opacity:0;animation:none}
+
   /* ---------- ring ---------- */
   .ringstage{position:relative;width:240px;height:250px;margin:0 auto 4px;flex-shrink:0;perspective:800px}
   .rays-wrap{position:absolute;left:50%;top:40%;width:560px;height:560px;margin:-280px 0 0 -280px;opacity:0;transform:scale(.3);
@@ -296,8 +350,7 @@
     background:radial-gradient(circle,#ffeec0 0%,#ffc878 50%,#ff8f58 100%);box-shadow:0 0 40px 12px rgba(255,160,90,.3);animation:sink 14s ease-in-out infinite alternate}
   @keyframes sink{to{transform:translate(-50%,16px)}}
   /* a soft dark glass behind the golden-hour words so they're always readable */
-  [data-s="ch2"] h2,[data-s="ch2"] p.lead{position:relative}
-  [data-s="ch2"] p.lead{background:rgba(26,8,34,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:12px 16px;border-radius:14px;color:#fff3f6}
+  .chapter p.lead{background:rgba(26,8,34,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:12px 16px;border-radius:14px;color:#fff3f6}
   .hills{left:0;bottom:0;width:100%;height:24vh}
   .bird{width:26px;height:12px;animation:fly linear infinite}
   .bird path{fill:none;stroke:#2a0d2a;stroke-width:1.8;stroke-linecap:round;transform-origin:center;animation:flap .5s ease-in-out infinite alternate}
@@ -405,6 +458,23 @@
 <button id="mute" aria-label="Toggle music">♪</button>
 <div id="dots"></div>
 
+<div id="lock">
+  <div class="lockbox">
+    <svg class="heartlock" viewBox="0 0 120 130" aria-hidden="true">
+      <defs><linearGradient id="hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3ec"/><stop offset=".45" stop-color="#ff8fb1"/><stop offset="1" stop-color="#c2456f"/></linearGradient>
+        <linearGradient id="shk" x1="0" x2="1"><stop offset="0" stop-color="#f4f6fb"/><stop offset=".5" stop-color="#9aa2b0"/><stop offset="1" stop-color="#eef1f7"/></linearGradient></defs>
+      <path class="shackle" d="M38 60 V38 a22 22 0 0 1 44 0 V60" fill="none" stroke="url(#shk)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M60 124 C20 96 6 78 6 60 C6 46 17 36 31 36 C43 36 54 43 60 54 C66 43 77 36 89 36 C103 36 114 46 114 60 C114 78 100 96 60 124Z" fill="url(#hl)"/>
+      <path d="M22 52 C24 44 30 41 36 41" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="60" cy="74" r="7" fill="#7a1f45"/><path d="M57 78 L55 92 H65 L63 78Z" fill="#7a1f45"/>
+    </svg>
+  </div>
+  <p class="kicker">psst… it's locked</p>
+  <h1>only one person knows <em>the magic word</em></h1>
+  <form id="lockform" autocomplete="off"><input id="pw" type="text" placeholder="whisper it here…" aria-label="the magic word" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><button aria-label="Unlock">💗</button></form>
+  <p class="lockmsg" id="lockmsg"></p>
+</div>
+<div id="portal"></div><i id="fallstar"></i>
 <div id="veil">
   <div class="half left"></div><div class="half right"></div>
   <div class="veil-text">
@@ -488,7 +558,8 @@
   <div class="ringstage" id="ringstage">
     <div class="halo"></div>
     <div class="rays-wrap"><div class="rays"></div></div>
-    <div class="box"><div class="base"><div class="cushion"></div></div><div class="lid"><div class="f"></div><div class="b"></div></div></div>
+    <div class="beam"></div>
+    <div class="boxdrop"><div class="box"><div class="base"><div class="cushion"></div></div><div class="lid"><div class="f"></div><div class="b"></div></div></div></div>
     <div class="spill"></div><div class="flash"></div>
     <div class="ring"><svg viewBox="0 0 120 140" aria-label="an infinity ring">
       <defs>
@@ -583,7 +654,7 @@ const CONFIG = {
   noticePhotos: ["photos/t/smile.jpg","photos/t/sleepy2.jpg","photos/t/excited.jpg"],
   reasonPhotos: ["photos/t/garden.jpg","photos/t/laugh.jpg","photos/t/balcony.jpg","photos/t/bear.jpg","photos/t/lake.jpg","photos/t/sleepy3.jpg","photos/t/white.jpg","photos/t/sleepy4.jpg"],
   letterPhoto: "photos/t/card.jpg",
-  wall: [ ["us","golden hour"],["smile","this smile"],["cafe1","the first bite 🍕"],["garden","pretty in pink"],["laugh","that laugh"],
+  wall: [ ["us","golden hour"],["smile","this smile"],["cafe1","the first bite 🍕"],["laugh","that laugh"],
           ["call","always made time"],["cafe2","✌️ + ✌️"],["sleepy2","good morning"],["bear","you + bear"],
           ["excited","so excited"],["glasses","₹500 rich 💸"],["sleepy3","cosy"],["card","special delivery"],["sleepy1","5 more minutes"],["sleepy4","sleepy head"] ],
   wallEnd: ["sky","to infinity ✌️"],
@@ -765,6 +836,9 @@ const Music = (() => {
       document.addEventListener('visibilitychange', ()=>{ if (!document.hidden && ctx.state!=='running') ctx.resume(); });
       next = ctx.currentTime+.2; timer = setInterval(tick, 100); tick();
     },
+    whoosh(){ if(!ctx||muted) return; const t=ctx.currentTime+.02; [88,91,96].forEach((m,i)=>bell(m,t+i*.06,.025,.9,false)); },
+    dip(){ if(!ctx||muted) return; const g=master.gain, t=ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value,t);
+      g.linearRampToValueAtTime(.12,t+.8); g.setValueAtTime(.12,t+1.6); g.linearRampToValueAtTime(.55,t+4.5); },
     swell(){ if(!ctx) return; const t=ctx.currentTime+.05; [60,64,67,72,76].forEach((m,i)=>bell(m,t+i*.11,.07,2.4)); },
     chime(){ if(!ctx) return; const t=ctx.currentTime+.05; [84,88,91,96,100,103].forEach((m,i)=>bell(m,t+i*.085,.06,2.8)); },
     joy(){ mode='joy'; if (ctx){ step = Math.ceil(step/32)*32; } },
@@ -886,14 +960,39 @@ setBg('intro');
 
 let cur = 0;
 const dots = $('#dots'); scenes.slice(1,-1).forEach(()=>dots.appendChild(document.createElement('i')));
+let lastPt = null;
+addEventListener('pointerdown', e => { lastPt = [e.clientX, e.clientY]; }, true);
 function go(i){
-  scenes[cur].classList.remove('active'); cur = i; const sc = scenes[i];
-  setBg(sc.dataset.s);
-  sc.scrollTop = 0; sc.style.transform = 'translateY(24px) scale(.985)';
-  setTimeout(()=>{ sc.style.transform = ''; sc.classList.add('active'); }, 520);
+  const portal = $('#portal'), old = scenes[cur], sc = scenes[i], key = sc.dataset.s;
+  const [x, y] = lastPt || [innerWidth/2, innerHeight/2]; lastPt = null;
+  const ringPage = key === 'ask';
+  old.classList.add('leaving'); old.classList.remove('active'); cur = i;
   dots.style.opacity = (i>0 && i<scenes.length-1) ? 1 : 0;
   [...dots.children].forEach((d,k)=>d.classList.toggle('on', k < i));
-  const h = HOOKS[sc.dataset.s]; if (h) setTimeout(()=>h(sc), 900);
+  portal.className = ''; void portal.offsetWidth;
+  if (ringPage){                       // the big moment: everything goes quiet and dark first
+    portal.classList.add('dark'); Music.dip();
+  } else {
+    portal.style.setProperty('--x', x+'px'); portal.style.setProperty('--y', y+'px');
+    portal.classList.add('grow'); sparkle(x, y, 26); Music.whoosh();
+  }
+  const swap = ringPage ? 1100 : 520;
+  setTimeout(()=>{
+    old.classList.remove('leaving');
+    setBg(key); sc.scrollTop = 0; sc.classList.add('active');
+    portal.className = ''; void portal.offsetWidth; portal.classList.add(ringPage ? 'fadeslow' : 'fade');
+    if (ringPage) ringEntrance(sc);
+  }, swap);
+  const h = HOOKS[key]; if (h) setTimeout(()=>h(sc), swap + (ringPage ? 2600 : 500));
+}
+function ringEntrance(sc){
+  const st = $('#ringstage'), star = $('#fallstar');
+  setTimeout(()=>{
+    const r = st.getBoundingClientRect(), tx = r.left + r.width/2, ty = r.top + r.height*.72;
+    star.style.setProperty('--x', tx+'px'); star.style.setProperty('--ty', (ty+30)+'px');
+    star.classList.remove('go'); void star.offsetWidth; star.classList.add('go');
+    setTimeout(()=>{ st.classList.add('landed'); sparkle(tx, ty, 70); heartBurst(tx, ty); Music.chime(); }, 1100);
+  }, 500);
 }
 document.querySelectorAll('.next').forEach(b => !['start','qnext','lift','wallback'].includes(b.id) && b.addEventListener('click', ()=>go(cur+1)));
 
@@ -968,7 +1067,7 @@ const HOOKS = {
       else slip.innerHTML = `<span>…and a million more I haven't written down yet 💗</span>`;
       k++;
       $('#jcount').textContent = k < CONFIG.reasons.length ? `reason ${k} of way too many` : 'the jar is never actually empty 💗';
-      if (k===4) showNext(sc);
+      if (k===CONFIG.reasons.length) showNext(sc);
     };
   },
   async pause(sc){
@@ -1052,6 +1151,26 @@ $('#wallx').onclick = closeTop; $('#wallback').onclick = closeTop; $('#lb').oncl
 /* lace pattern for the veil */
 const lace = `<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><g fill='white' opacity='.42'><path d='M32 19 Q38 25 36 32 Q32 35 28 32 Q26 25 32 19Z'/><path d='M27 22 Q24 28 28 33 Q30 27 27 22Z'/><path d='M37 22 Q40 28 36 33 Q34 27 37 22Z'/><path d='M32 34 V46' stroke='white' stroke-width='1.1'/><path d='M32 44 Q26 40 25 35 Q30 38 32 44Z'/></g><g fill='white' opacity='.3'><circle cx='0' cy='0' r='1.4'/><circle cx='64' cy='0' r='1.4'/><circle cx='0' cy='64' r='1.4'/><circle cx='64' cy='64' r='1.4'/></g></svg>`;
 document.documentElement.style.setProperty('--lace', `url("data:image/svg+xml,${lace.replace(/</g,'%3C').replace(/>/g,'%3E')}")`);
+
+/* ---------------- the heart lock ---------------- */
+(function(){
+  const lock = $('#lock'), pw = $('#pw'), msg = $('#lockmsg'); let tries = 0;
+  const fails = ["hmm… not quite 🙈", "try again, cutie 💗", "so close… maybe 😌"];
+  const pop = () => { const r = lock.querySelector('.heartlock').getBoundingClientRect();
+    for (let k=0;k<14;k++){ const f = document.createElement('div'); f.className='flyemo top'; f.textContent = ['💗','✨','💖','💕'][k%4];
+      f.style.fontSize = (16+Math.random()*16)+'px'; f.style.left = (r.left+r.width/2)+'px'; f.style.top = (r.top+r.height/2)+'px';
+      f.style.setProperty('--dx',(Math.random()*260-130)+'px'); f.style.setProperty('--dy',(-60-Math.random()*160)+'px'); f.style.setProperty('--rot',(Math.random()*60-30)+'deg');
+      f.style.animationDelay = (Math.random()*.2)+'s'; document.body.appendChild(f); setTimeout(()=>f.remove(), 1600); } };
+  $('#lockform').addEventListener('submit', e => { e.preventDefault();
+    if (pw.value.trim().toLowerCase() === 'mongti2001'){
+      pw.blur(); lock.classList.add('unlocked'); msg.textContent = 'there you are 💖'; pop();
+      setTimeout(()=>lock.classList.add('open'), 1200); setTimeout(()=>lock.classList.add('gone'), 2600);
+    } else {
+      tries++; msg.textContent = tries >= 3 ? 'hint: your name + a very special year ✨' : fails[(tries-1) % fails.length];
+      const b = lock.querySelector('.lockbox'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); pw.select();
+    }
+  });
+})();
 
 $('#lift').addEventListener('click', ()=>{
   Music.start(); $('#mute').style.display='block';
