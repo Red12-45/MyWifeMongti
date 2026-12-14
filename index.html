@@ -207,6 +207,28 @@
   @keyframes twinkle{0%,100%{opacity:0;transform:scale(.2) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.3) rotate(90deg)}}
   .askq{opacity:0;transform:translateY(16px);transition:opacity 1.3s ease, transform 1.3s ease}
   .ask.revealed .askq{opacity:1;transform:none} .ask.revealed .btns.askq{transition-delay:.8s}
+  .ringstage{cursor:pointer}
+  .ringstage.tapped{cursor:default}
+  .ringstage:not(.open) .base{animation:boxglow 2s ease-in-out infinite}
+  @keyframes boxglow{50%{box-shadow:0 26px 40px rgba(0,0,0,.55),0 0 46px 10px rgba(255,140,180,.55),inset 0 -8px 14px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12)}}
+  .ringstage.tapped:not(.open) .box{animation:squash .55s ease}
+  @keyframes squash{35%{transform:scale(1.1,.86)}65%{transform:scale(.95,1.08)}100%{transform:none}}
+  .spill{position:absolute;left:50%;bottom:74px;width:230px;height:250px;margin-left:-115px;z-index:2;pointer-events:none;
+    clip-path:polygon(34% 100%,66% 100%,100% 0,0 0);background:linear-gradient(0deg,rgba(255,240,200,.9),rgba(255,220,170,.3) 55%,transparent);
+    filter:blur(7px);mix-blend-mode:screen;opacity:0;transform:scaleY(.15);transform-origin:50% 100%;transition:opacity 1s ease, transform 1.6s cubic-bezier(.2,1,.3,1)}
+  .ringstage.open .spill{opacity:.95;transform:none}
+  .ringstage.rise .spill{opacity:.5}
+  .flash{position:absolute;left:50%;bottom:84px;width:44px;height:44px;margin-left:-22px;border-radius:50%;z-index:5;pointer-events:none;opacity:0;
+    background:radial-gradient(circle,#fff,rgba(255,244,220,.65) 40%,transparent 70%)}
+  .ringstage.open .flash{animation:flash 1.2s ease-out .45s}
+  @keyframes flash{0%{opacity:0;transform:scale(.2)}18%{opacity:1}100%{opacity:0;transform:scale(10)}}
+  .ringstage.rise .ring{animation:ringup 2.1s cubic-bezier(.2,1.15,.3,1) both}
+  @keyframes ringup{0%{opacity:0;transform:translateY(46px) scale(.5) rotateY(-180deg)}25%{opacity:1}100%{opacity:1;transform:none}}
+  .ringstage.said .ring{animation:none}
+  .taphint{position:absolute;left:-40px;right:-40px;bottom:-40px;font-family:var(--hand);font-size:26px;color:var(--gold);
+    text-shadow:0 0 14px rgba(255,200,120,.6);animation:hintp 1.6s ease-in-out infinite;transition:opacity .4s}
+  @keyframes hintp{50%{transform:scale(1.08)}}
+  .ringstage.tapped .taphint{opacity:0;animation:none}
   @media (max-height:700px){ .ringstage{transform:scale(.78);margin:-30px auto -26px} }
   @media (min-height:780px){ .ringstage{transform:scale(1.18);margin:20px auto 26px} }
 
@@ -378,17 +400,17 @@
 <div id="veil">
   <div class="half left"></div><div class="half right"></div>
   <div class="veil-text">
-    <p class="kicker">for my favourite person</p>
+    <p class="kicker">for my Mongti Dear</p>
     <h1>something is waiting <em>behind this veil</em></h1>
-    <button class="next" id="lift" style="margin-top:28px">lift the veil ✨</button>
-    <p class="hint">turn your sound on 🎧</p>
+    <button class="next" id="lift" style="margin-top:28px">click here ✨</button>
   </div>
 </div>
 <div id="garden"></div>
 <div id="wall" aria-hidden="true"><button class="wx" id="wallx" aria-label="Close">✕</button>
   <p class="kicker">our story so far</p><h1>us, <em>so far</em></h1><p class="hint" style="margin-top:8px">tap any photo</p>
-  <div class="board" id="board"></div></div>
-<div id="lb"><img alt=""><p></p></div>
+  <div class="board" id="board"></div>
+  <button class="next" id="wallback" style="margin-top:34px">← back to the letter</button></div>
+<div id="lb"><button class="wx" id="lbx" aria-label="Close photo">✕</button><img alt=""><p></p><span class="hint">tap anywhere to go back</span></div>
 
 <!-- 0 · intro -->
 <section class="scene" data-s="intro">
@@ -458,6 +480,7 @@
     <div class="halo"></div>
     <div class="rays-wrap"><div class="rays"></div></div>
     <div class="box"><div class="base"><div class="cushion"></div></div><div class="lid"><div class="f"></div><div class="b"></div></div></div>
+    <div class="spill"></div><div class="flash"></div>
     <div class="ring"><svg viewBox="0 0 120 140" aria-label="an infinity ring">
       <defs>
         <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#b9c0cc"/><stop offset=".52" stop-color="#f6f8fc"/><stop offset=".78" stop-color="#9aa2b0"/><stop offset="1" stop-color="#5e6573"/></linearGradient>
@@ -486,6 +509,7 @@
     <i class="glint" style="left:50%;top:46%;width:22px;height:22px;animation-delay:1.4s"></i>
     <i class="glint" style="left:38%;top:52%;width:18px;height:18px;animation-delay:1.9s"></i>
     <i class="glint" style="left:63%;top:42%;width:18px;height:18px;animation-delay:.3s"></i>
+    <p class="taphint">tap to open 💍</p>
   </div>
   <h1 class="askq">Will you be my <em>girlfriend?</em></h1>
   <div class="btns askq">
@@ -512,24 +536,24 @@
    photo: "us1.jpg"  (leave it "" to keep the drawn picture)
    ============================================================ */
 const CONFIG = {
-  herName: "Sunshine",
+  herName: "Among Dear",
   from: "Me",
   chapters: [
-    { kicker:"chapter one", title:"The day we met", caption:"that day ☕", art:"cafe", photo:"photos/cafe1.jpg", pos:"42% 40%", rot:"-3deg",
-      text:"I walked in thinking it was a normal day. Then you laughed at something across the room and suddenly it… wasn't." },
-    { kicker:"chapter two", title:"2am conversations", caption:"“just 5 more minutes” 🌙", art:"moon", photo:"photos/call.jpg", pos:"50% 62%", rot:"2.5deg",
-      text:"We said goodnight like four times. Neither of us hung up. Those were my favourite hours of the day." },
+    { kicker:"chapter one", title:"The First Bite", caption:"that day 🍕", art:"cafe", photo:"photos/cafe1.jpg", pos:"42% 40%", rot:"-3deg",
+      text:"Our first meal out together was pizza at Pizza Hut — and it was my first time ever eating pizza in a restaurant. Thank you for introducing me to new food, and to so many new happy things." },
+    { kicker:"chapter two", title:"2am conversations", caption:"always made time 🌙", art:"moon", photo:"photos/call.jpg", pos:"50% 62%", rot:"2.5deg",
+      text:"So many nights we were both busy and tired, but we always found time for each other. That's how I know this is love." },
     { kicker:"chapter three", title:"The moment I knew", caption:"golden hour, golden you", art:"sunset", photo:"photos/us.jpg", pos:"40% 50%", rot:"-1.5deg",
       text:"It wasn't anything big. You just looked at me, mid-sentence, and I thought: oh. it's her. it's definitely her." }
   ],
   notices: [
-    "the way you scrunch your nose right before you laugh",
-    "how you always say “one last thing” and then tell me three more",
-    "that you remember the tiny things I said weeks ago"
+    "the way you laugh — I adore it so much",
+    "how cute you look when you sleep",
+    "how well you listen to me, every single time"
   ],
   quiz: [
-    { q:"Who texts first more often?", a:["You, obviously","Me","Honestly, both of us"],
-      r:["Guilty. I can't help it 🙈","Hmm… are you sure? 🤨 (it's me. it's always me)","Nice try. It's me. It's always me 🙈"] },
+    { q:"Who fell first?", a:["Me","You","Same time"],
+      r:["Nope. I fell first, and I'm not even sorry 😌","Correct. Embarrassingly fast, too 🙈","Honestly? Perfect timing."] },
     { q:"What's my favourite thing about you?", a:["Your smile","Your laugh","Your whole vibe"],
       r:["Trick question. It's all of them.","Trick question. It's all of them.","Trick question. It's all of them."] },
     { q:"How often do I think about you?", a:["Sometimes","A lot","Way too much"],
@@ -541,22 +565,23 @@ const CONFIG = {
     "You're kind even when nobody's watching",
     "You get my weird jokes (or pretend to, which is love)",
     "Talking to you is the easiest thing in the world",
+    "That day you found ₹500 in your pocket — I was even happier than you, and we felt so rich 💸",
     "You make me want to be better",
     "You're so pretty it's honestly unfair",
     "Because you're you. That's the whole reason."
   ],
-  noticePhotos: ["photos/t/smile.jpg","photos/t/excited.jpg","photos/t/sleepy3.jpg"],
-  reasonPhotos: ["photos/t/garden.jpg","photos/t/laugh.jpg","photos/t/balcony.jpg","photos/t/bear.jpg","photos/t/cafe2.jpg","photos/t/sleepy4.jpg","photos/t/white.jpg","photos/t/sleepy2.jpg"],
+  noticePhotos: ["photos/t/smile.jpg","photos/t/sleepy2.jpg","photos/t/excited.jpg"],
+  reasonPhotos: ["photos/t/garden.jpg","photos/t/laugh.jpg","photos/t/balcony.jpg","photos/t/bear.jpg","photos/t/cafe2.jpg","photos/t/glasses.jpg","photos/t/sleepy3.jpg","photos/t/white.jpg","photos/t/sleepy4.jpg"],
   letterPhoto: "photos/t/card.jpg",
-  wall: [ ["mirror","us 🤍","50% 72%"],["us","golden hour"],["smile","this smile"],["cafe1","our café date"],["garden","pretty in pink"],["laugh","that laugh"],
-          ["call","2am again"],["cafe2","✌️ + ✌️"],["sleepy2","good morning"],["bear","you + bear"],
-          ["excited","so excited"],["glasses","rich girl era"],["sleepy3","cosy"],["card","special delivery"],["sleepy1","5 more minutes"],["sleepy4","sleepy head"] ],
+  wall: [ ["mirror","us 🤍","50% 72%"],["us","golden hour"],["smile","this smile"],["cafe1","the first bite 🍕"],["garden","pretty in pink"],["laugh","that laugh"],
+          ["call","always made time"],["cafe2","✌️ + ✌️"],["sleepy2","good morning"],["bear","you + bear"],
+          ["excited","so excited"],["glasses","₹500 rich 💸"],["sleepy3","cosy"],["card","special delivery"],["sleepy1","5 more minutes"],["sleepy4","sleepy head"] ],
   wallEnd: ["sky","to infinity ✌️"],
   letter: [
-    "Hey you,",
-    "If you're reading this, you said yes — and I'm probably grinning like an idiot right now.",
+    "Hey Cutie,",
+    "You just said yes — and I'm sitting right here next to you, probably grinning like an idiot.",
     "I don't know how to say this without sounding cheesy, so I'll just say it: you've made my life softer, funnier and so much brighter. Every chapter in here was real, and I can't wait to write the next ones with you.",
-    "Thank you for being you. I promise to make you laugh, listen to all your “one last things”, and always text first.",
+    "Thank you for being you. I promise to make you laugh, listen to all your “one last things”, and always make time for you — no matter how busy we get.",
     "And the ring? It's an infinity — because that's exactly how long I plan on choosing you. 🌷",
   ]
 };
@@ -728,6 +753,7 @@ const Music = (() => {
       document.addEventListener('visibilitychange', ()=>{ if (!document.hidden && ctx.state!=='running') ctx.resume(); });
       next = ctx.currentTime+.2; timer = setInterval(tick, 100); tick();
     },
+    swell(){ if(!ctx) return; const t=ctx.currentTime+.05; [60,64,67,72,76].forEach((m,i)=>bell(m,t+i*.11,.07,2.4)); },
     chime(){ if(!ctx) return; const t=ctx.currentTime+.05; [84,88,91,96,100,103].forEach((m,i)=>bell(m,t+i*.085,.06,2.8)); },
     joy(){ mode='joy'; if (ctx){ step = Math.ceil(step/32)*32; } },
     toggle(){ if(!ctx) return; muted=!muted; master.gain.cancelScheduledValues(ctx.currentTime);
@@ -854,7 +880,7 @@ function go(i){
   [...dots.children].forEach((d,k)=>d.classList.toggle('on', k < i));
   const h = HOOKS[sc.dataset.s]; if (h) setTimeout(()=>h(sc), 900);
 }
-document.querySelectorAll('.next').forEach(b => !['start','qnext','lift'].includes(b.id) && b.addEventListener('click', ()=>go(cur+1)));
+document.querySelectorAll('.next').forEach(b => !['start','qnext','lift','wallback'].includes(b.id) && b.addEventListener('click', ()=>go(cur+1)));
 
 /* ---------------- build chapters ---------------- */
 CONFIG.chapters.forEach((c,i)=>{
@@ -871,7 +897,7 @@ CONFIG.chapters.forEach((c,i)=>{
 /* ---------------- scene hooks ---------------- */
 const HOOKS = {
   async hello(sc){
-    await type($('#t1'), `Hey ${CONFIG.herName}…`, 90);
+    await type($('#t1'), `Hi ${CONFIG.herName}…`, 90);
     await wait(500);
     await type($('#t2'), "I made you a little something. It's a bit of a journey — take your time, there's no rush.", 38);
     showNext(sc);
@@ -922,8 +948,10 @@ const HOOKS = {
       const jr = jar.getBoundingClientRect(); sparkle(jr.left+jr.width/2, jr.top+jr.height*.12, 22);
       left.filter(t=>t!==pick).forEach(t=>{ t.classList.remove('hop'); void t.getBBox(); t.style.animationDelay=(Math.random()*.15)+'s'; t.classList.add('hop'); });
       slip.style.visibility='visible'; slip.classList.remove('pop'); void slip.offsetWidth; slip.classList.add('pop');
-      const rp = CONFIG.reasonPhotos[k % CONFIG.reasonPhotos.length];
-      slip.innerHTML = (rp ? `<span class="mini"><img src="${rp}" alt=""></span>` : '') + `<span>${CONFIG.reasons[k % CONFIG.reasons.length]}</span>`; k++;
+      if (k < CONFIG.reasons.length){ const rp = CONFIG.reasonPhotos[k];
+        slip.innerHTML = (rp ? `<span class="mini"><img src="${rp}" alt=""></span>` : '') + `<span>${CONFIG.reasons[k]}</span>`; }
+      else slip.innerHTML = `<span>…and a million more I haven't written down yet 💗</span>`;
+      k++;
       $('#jcount').textContent = k < CONFIG.reasons.length ? `reason ${k} of way too many` : 'the jar is never actually empty 💗';
       if (k===4) showNext(sc);
     };
@@ -935,11 +963,14 @@ const HOOKS = {
   ask(sc){
     const st=$('#ringstage');
     const gem = () => { const r = st.querySelector('.ring').getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height*.41]; };
-    petals(14, 4000);
-    setTimeout(()=>{ st.classList.add('open'); }, 1300);
-    setTimeout(()=>{ st.classList.add('rise'); Music.chime(); }, 2300);
-    setTimeout(()=>{ sparkle(...gem()); }, 3200);
-    setTimeout(()=>{ sc.classList.add('revealed'); }, 4300);
+    st.onclick = () => {                        // she opens it herself
+      if (st.classList.contains('tapped')) return; st.classList.add('tapped');
+      Music.swell();
+      setTimeout(()=>{ st.classList.add('open'); }, 550);
+      setTimeout(()=>{ st.classList.add('rise'); Music.chime(); }, 1500);
+      setTimeout(()=>{ sparkle(...gem(), 60); petals(24, 3000); }, 2500);
+      setTimeout(()=>{ sc.classList.add('revealed'); }, 3700);
+    };
     const no=$('#no'), yes=$('#yes'), plea=$('#plea'); let tries=0;
     const lines=["Are you sure? 🥺","Really really sure?","Think about the jar…","The music will stop being cute","You can't catch me 😌","Okay this button is broken. Try the other one 💖"];
     const dodge = e => {
@@ -991,12 +1022,17 @@ function openWall(){
     board.innerHTML = CONFIG.wall.map((w,i)=>card(w,i)).join('') + card(CONFIG.wallEnd, CONFIG.wall.length+2, true);
     board.querySelectorAll('.pol').forEach(b => b.onclick = () => {
       const lb = $('#lb'); lb.querySelector('img').src = b.dataset.full; lb.querySelector('p').textContent = b.dataset.cap;
-      lb.classList.add('on'); const r=b.getBoundingClientRect(); sparkle(r.left+r.width/2, r.top+r.height/2, 24); Music.chime(); });
+      lb.classList.add('on'); history.pushState({layer:'lb'},''); const r=b.getBoundingClientRect(); sparkle(r.left+r.width/2, r.top+r.height/2, 24); Music.chime(); });
   }
-  wall.classList.add('on'); wall.scrollTop = 0; floatHearts(8);
+  wall.classList.add('on'); history.pushState({layer:'wall'},''); wall.scrollTop = 0; floatHearts(8);
 }
-$('#wallx').onclick = () => $('#wall').classList.remove('on');
-$('#lb').onclick = () => $('#lb').classList.remove('on');
+// closing goes through history, so the phone's back button closes the top layer instead of leaving the site
+const closeTop = () => { if ($('#lb').classList.contains('on') || $('#wall').classList.contains('on')) history.back(); };
+addEventListener('popstate', () => {
+  if ($('#lb').classList.contains('on')) $('#lb').classList.remove('on');
+  else $('#wall').classList.remove('on');
+});
+$('#wallx').onclick = closeTop; $('#wallback').onclick = closeTop; $('#lb').onclick = closeTop;
 
 /* lace pattern for the veil */
 const lace = `<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><g fill='white' opacity='.42'><path d='M32 19 Q38 25 36 32 Q32 35 28 32 Q26 25 32 19Z'/><path d='M27 22 Q24 28 28 33 Q30 27 27 22Z'/><path d='M37 22 Q40 28 36 33 Q34 27 37 22Z'/><path d='M32 34 V46' stroke='white' stroke-width='1.1'/><path d='M32 44 Q26 40 25 35 Q30 38 32 44Z'/></g><g fill='white' opacity='.3'><circle cx='0' cy='0' r='1.4'/><circle cx='64' cy='0' r='1.4'/><circle cx='0' cy='64' r='1.4'/><circle cx='64' cy='64' r='1.4'/></g></svg>`;
