@@ -291,15 +291,23 @@
   @keyframes win{0%{opacity:1}62%{opacity:.08}84%{opacity:1}}
 
   /* chapter three · golden hour */
-  .bg-ch2{background:linear-gradient(180deg,#1d0f35 0%,#3f1650 34%,#6e2458 60%,#a83a62 78%,#e8705e 90%,#ffb36a 100%)}
-  .sun{left:50%;bottom:6vh;width:min(150px,36vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
-    background:radial-gradient(circle,#fff6cf 0%,#ffd88a 45%,#ff9a5a 100%);box-shadow:0 0 70px 26px rgba(255,170,90,.4);animation:sink 14s ease-in-out infinite alternate}
-  @keyframes sink{to{transform:translate(-50%,22px)}}
+  .bg-ch2{background:linear-gradient(180deg,#1d0f35 0%,#3a1550 40%,#5e2056 66%,#8a2f5e 82%,#c85a62 93%,#f08a5e 100%)}
+  .sun{left:50%;bottom:-2vh;width:min(120px,30vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(circle,#ffeec0 0%,#ffc878 50%,#ff8f58 100%);box-shadow:0 0 40px 12px rgba(255,160,90,.3);animation:sink 14s ease-in-out infinite alternate}
+  @keyframes sink{to{transform:translate(-50%,16px)}}
+  /* a soft dark glass behind the golden-hour words so they're always readable */
+  [data-s="ch2"] h2,[data-s="ch2"] p.lead{position:relative}
+  [data-s="ch2"] p.lead{background:rgba(26,8,34,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:12px 16px;border-radius:14px;color:#fff3f6}
   .hills{left:0;bottom:0;width:100%;height:24vh}
   .bird{width:26px;height:12px;animation:fly linear infinite}
   .bird path{fill:none;stroke:#2a0d2a;stroke-width:1.8;stroke-linecap:round;transform-origin:center;animation:flap .5s ease-in-out infinite alternate}
   @keyframes fly{from{transform:translateX(-12vw)}to{transform:translateX(115vw)}}
   @keyframes flap{to{transform:scaleY(-.4)}}
+
+  /* chapter four · the day we got rich */
+  .bg-ch3{background:radial-gradient(90% 55% at 50% 0%,rgba(255,215,120,.38),transparent 70%),linear-gradient(180deg,#0e241f 0%,#173a2c 50%,#24452a 100%)}
+  .cash{line-height:1;animation:cashfall linear infinite;filter:drop-shadow(0 0 8px rgba(255,215,120,.45))}
+  @keyframes cashfall{0%{transform:translateY(-12vh) rotate(0)}100%{transform:translateY(115vh) rotate(var(--r))}}
 
   /* notice · fireflies in the meadow */
   .bg-notice{background:linear-gradient(180deg,#0b1026 0%,#142040 50%,#1b2b3e 80%,#13202a 100%)}
@@ -362,7 +370,7 @@
   .slip .mini{transform:rotate(-5deg);padding:4px 4px 10px}
   .slip .mini img{width:74px;height:74px}
   .letter .lend{width:min(60%,190px);margin:16px auto 6px;padding:7px 7px 22px;transform:rotate(-3deg)}
-  .letter .lend img{width:100%;height:auto;aspect-ratio:3/4;object-position:50% 62%}
+  .letter .lend img{width:100%;height:auto;aspect-ratio:1;object-position:50% 40%}
   .lphoto{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 50%;border-radius:4px;margin-bottom:14px;box-shadow:0 6px 16px rgba(60,20,40,.25)}
   #wall{position:fixed;inset:0;z-index:45;overflow-y:auto;overflow-x:hidden;text-align:center;padding:64px 16px 60px;
     background:radial-gradient(120% 80% at 50% 0%,rgba(122,47,110,.96),rgba(30,11,48,.98) 70%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s,visibility .8s}
@@ -430,10 +438,11 @@
 <section class="scene chapter" data-s="ch0"></section>
 <section class="scene chapter" data-s="ch1"></section>
 <section class="scene chapter" data-s="ch2"></section>
+<section class="scene chapter" data-s="ch3"></section>
 
 <!-- 5 · things I notice -->
 <section class="scene" data-s="notice">
-  <p class="kicker r">chapter four</p>
+  <p class="kicker r">chapter five</p>
   <h1 class="r" style="--d:.2s">Things I notice <em>about you</em></h1>
   <p class="count r" style="--d:.5s" id="ncount">there are 3 hidden hearts… find them</p>
   <div class="field r" style="--d:.7s" id="field">
@@ -509,7 +518,7 @@
     <i class="glint" style="left:50%;top:46%;width:22px;height:22px;animation-delay:1.4s"></i>
     <i class="glint" style="left:38%;top:52%;width:18px;height:18px;animation-delay:1.9s"></i>
     <i class="glint" style="left:63%;top:42%;width:18px;height:18px;animation-delay:.3s"></i>
-    <p class="taphint">tap to open 💍</p>
+    <p class="taphint">tap to open</p>
   </div>
   <h1 class="askq">Will you be my <em>girlfriend?</em></h1>
   <div class="btns askq">
@@ -541,10 +550,12 @@ const CONFIG = {
   chapters: [
     { kicker:"chapter one", title:"The First Bite", caption:"that day 🍕", art:"cafe", photo:"photos/cafe1.jpg", pos:"42% 40%", rot:"-3deg",
       text:"Our first meal out together was pizza at Pizza Hut — and it was my first time ever eating pizza in a restaurant. Thank you for introducing me to new food, and to so many new happy things." },
-    { kicker:"chapter two", title:"2am conversations", caption:"always made time 🌙", art:"moon", photo:"photos/call.jpg", pos:"50% 62%", rot:"2.5deg",
+    { kicker:"chapter two", title:"Late night conversations", caption:"always made time 🌙", art:"moon", photo:"photos/call.jpg", pos:"50% 62%", rot:"2.5deg",
       text:"So many nights we were both busy and tired, but we always found time for each other. That's how I know this is love." },
     { kicker:"chapter three", title:"The moment I knew", caption:"golden hour, golden you", art:"sunset", photo:"photos/us.jpg", pos:"40% 50%", rot:"-1.5deg",
-      text:"It wasn't anything big. You just looked at me, mid-sentence, and I thought: oh. it's her. it's definitely her." }
+      text:"It wasn't anything big. You just looked at me, mid-sentence, and I thought: oh. it's her. it's definitely her." },
+    { kicker:"chapter four", title:"The day we got rich", caption:"₹500 rich 💸", art:"sunset", photo:"photos/glasses.jpg", pos:"50% 28%", rot:"2deg",
+      text:"We were just talking, and you suddenly found ₹500 in your pocket that you'd put there earlier. I was even happier than you — and for a moment, we felt like the richest people in the world." }
   ],
   notices: [
     "the way you laugh — I adore it so much",
@@ -563,17 +574,16 @@ const CONFIG = {
     "You make ordinary days feel like little adventures",
     "Your laugh is genuinely my favourite sound",
     "You're kind even when nobody's watching",
-    "You get my weird jokes (or pretend to, which is love)",
+    "You're my favourite person to do absolutely nothing with",
     "Talking to you is the easiest thing in the world",
-    "That day you found ₹500 in your pocket — I was even happier than you, and we felt so rich 💸",
     "You make me want to be better",
     "You're so pretty it's honestly unfair",
     "Because you're you. That's the whole reason."
   ],
   noticePhotos: ["photos/t/smile.jpg","photos/t/sleepy2.jpg","photos/t/excited.jpg"],
-  reasonPhotos: ["photos/t/garden.jpg","photos/t/laugh.jpg","photos/t/balcony.jpg","photos/t/bear.jpg","photos/t/cafe2.jpg","photos/t/glasses.jpg","photos/t/sleepy3.jpg","photos/t/white.jpg","photos/t/sleepy4.jpg"],
+  reasonPhotos: ["photos/t/garden.jpg","photos/t/laugh.jpg","photos/t/balcony.jpg","photos/t/bear.jpg","photos/t/lake.jpg","photos/t/sleepy3.jpg","photos/t/white.jpg","photos/t/sleepy4.jpg"],
   letterPhoto: "photos/t/card.jpg",
-  wall: [ ["mirror","us 🤍","50% 72%"],["us","golden hour"],["smile","this smile"],["cafe1","the first bite 🍕"],["garden","pretty in pink"],["laugh","that laugh"],
+  wall: [ ["us","golden hour"],["smile","this smile"],["cafe1","the first bite 🍕"],["garden","pretty in pink"],["laugh","that laugh"],
           ["call","always made time"],["cafe2","✌️ + ✌️"],["sleepy2","good morning"],["bear","you + bear"],
           ["excited","so excited"],["glasses","₹500 rich 💸"],["sleepy3","cosy"],["card","special delivery"],["sleepy1","5 more minutes"],["sleepy4","sleepy head"] ],
   wallEnd: ["sky","to infinity ✌️"],
@@ -581,7 +591,7 @@ const CONFIG = {
     "Hey Cutie,",
     "You just said yes — and I'm sitting right here next to you, probably grinning like an idiot.",
     "I don't know how to say this without sounding cheesy, so I'll just say it: you've made my life softer, funnier and so much brighter. Every chapter in here was real, and I can't wait to write the next ones with you.",
-    "Thank you for being you. I promise to make you laugh, listen to all your “one last things”, and always make time for you — no matter how busy we get.",
+    "Thank you for being you — for every slice of pizza, every late night call, and every little moment that quietly became my favourite memory.",
     "And the ring? It's an infinity — because that's exactly how long I plan on choosing you. 🌷",
   ]
 };
@@ -706,24 +716,22 @@ const Music = (() => {
   const chords = [[53,57,60,64],[55,59,62,67],[52,55,59,62],[57,60,64,67]];
   const melA = [[72,0,76,77,79,0,77,76],[74,0,71,74,79,0,77,74],[76,0,71,72,74,0,76,79],[81,0,79,76,72,0,0,0]];
   const melB = [[77,0,76,72,0,72,74,76],[74,0,0,71,74,0,79,0],[76,0,79,0,83,0,79,76],[76,0,74,72,69,0,0,0]];
-  function impulse(){ const len = ctx.sampleRate*2.4, b = ctx.createBuffer(2,len,ctx.sampleRate);
-    for (let c=0;c<2;c++){ const d=b.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6); } return b; }
   function bell(m,t,v=.16,dur=2.2,rich=true){
     if (t < ctx.currentTime) return;            // never start a note late (that clicks)
-    for (const [mul,g] of (rich ? [[1,v],[2,v*.25],[3.01,v*.08]] : [[1,v]])){
+    for (const [mul,g] of (rich ? [[1,v],[2,v*.22]] : [[1,v]])){
       const o=ctx.createOscillator(), e=ctx.createGain(); o.type='sine'; o.frequency.value=f(m)*mul;
-      e.gain.setValueAtTime(0,t); e.gain.linearRampToValueAtTime(g,t+.008); e.gain.exponentialRampToValueAtTime(.0001,t+dur/mul);
+      e.gain.setValueAtTime(0,t); e.gain.linearRampToValueAtTime(g,t+.02); e.gain.exponentialRampToValueAtTime(.0001,t+dur/mul);
       o.connect(e); e.connect(master); e.connect(rev); o.start(t); o.stop(t+dur+.1);
     }
   }
   function pad(notes,t,dur){
     const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=900; lp.connect(master); lp.connect(rev);
-    for (const m of notes){ for (const det of [-6,6]){
-      const o=ctx.createOscillator(), e=ctx.createGain(); o.type='triangle'; o.frequency.value=f(m); o.detune.value=det;
-      e.gain.setValueAtTime(0,t); e.gain.linearRampToValueAtTime(.022,t+1.2); e.gain.setValueAtTime(.022,t+dur-.6); e.gain.linearRampToValueAtTime(0,t+dur+.4);
-      o.connect(e); e.connect(lp); o.start(t); o.stop(t+dur+.5); } }
-    const b=ctx.createOscillator(), be=ctx.createGain(); b.type='sine'; b.frequency.value=f(notes[0]-12);
-    be.gain.setValueAtTime(0,t); be.gain.linearRampToValueAtTime(.09,t+.05); be.gain.exponentialRampToValueAtTime(.001,t+dur);
+    for (const m of notes){
+      const o=ctx.createOscillator(), e=ctx.createGain(); o.type='triangle'; o.frequency.value=f(m);
+      e.gain.setValueAtTime(0,t); e.gain.linearRampToValueAtTime(.03,t+1.2); e.gain.setValueAtTime(.03,t+dur-.6); e.gain.linearRampToValueAtTime(0,t+dur+.4);
+      o.connect(e); e.connect(lp); o.start(t); o.stop(t+dur+.5); }
+    const b=ctx.createOscillator(), be=ctx.createGain(); b.type='sine'; b.frequency.value=f(notes[0]);
+    be.gain.setValueAtTime(0,t); be.gain.linearRampToValueAtTime(.05,t+.08); be.gain.exponentialRampToValueAtTime(.001,t+dur);
     b.connect(be); be.connect(master); b.start(t); b.stop(t+dur+.1);
   }
   function tick(){
@@ -745,11 +753,15 @@ const Music = (() => {
       try { ctx = new AC({latencyHint:'playback'}); } catch(e){ ctx = new AC(); }   // bigger buffer = no crackle on phones
       // everything → master → limiter → speakers, so loud moments never clip
       const lim = ctx.createDynamicsCompressor();
-      lim.threshold.value = -14; lim.knee.value = 8; lim.ratio.value = 12; lim.attack.value = .003; lim.release.value = .25;
+      lim.threshold.value = -10; lim.knee.value = 10; lim.ratio.value = 4; lim.attack.value = .01; lim.release.value = .3;
       lim.connect(ctx.destination);
-      master=ctx.createGain(); master.gain.value=0; master.connect(lim);
-      master.gain.linearRampToValueAtTime(.7, ctx.currentTime+3);
-      rev=ctx.createConvolver(); rev.buffer=impulse(); const rg=ctx.createGain(); rg.gain.value=.4; rev.connect(rg); rg.connect(master);
+      const hp = ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value = 150; hp.connect(lim);   // phone speakers buzz on deep bass
+      master=ctx.createGain(); master.gain.value=0; master.connect(hp);
+      master.gain.linearRampToValueAtTime(.55, ctx.currentTime+3);
+      // a light echo instead of a heavy reverb (much less work for a phone)
+      rev=ctx.createDelay(1); rev.delayTime.value=.33; const fb=ctx.createGain(); fb.gain.value=.28;
+      const tone=ctx.createBiquadFilter(); tone.type='lowpass'; tone.frequency.value=2200;
+      const wet=ctx.createGain(); wet.gain.value=.3; rev.connect(tone); tone.connect(fb); fb.connect(rev); tone.connect(wet); wet.connect(master);
       document.addEventListener('visibilitychange', ()=>{ if (!document.hidden && ctx.state!=='running') ctx.resume(); });
       next = ctx.currentTime+.2; timer = setInterval(tick, 100); tick();
     },
@@ -757,7 +769,7 @@ const Music = (() => {
     chime(){ if(!ctx) return; const t=ctx.currentTime+.05; [84,88,91,96,100,103].forEach((m,i)=>bell(m,t+i*.085,.06,2.8)); },
     joy(){ mode='joy'; if (ctx){ step = Math.ceil(step/32)*32; } },
     toggle(){ if(!ctx) return; muted=!muted; master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.linearRampToValueAtTime(muted?0:.7, ctx.currentTime+.4); return muted; }
+      master.gain.linearRampToValueAtTime(muted?0:.55, ctx.currentTime+.4); return muted; }
   };
 })();
 
@@ -804,7 +816,7 @@ const R = (a,b) => a + Math.random()*(b-a);
 const many = (n,f) => Array.from({length:n}, (_,i) => f(i)).join('');
 const BG = {};
 function layer(key, html){ const d = document.createElement('div'); d.className = 'bg bg-'+key; d.innerHTML = html; $('#bgs').appendChild(d); BG[key] = d; }
-const STARS = {intro:1, hello:.55, ch0:0, ch1:1, ch2:.3, notice:.6, quiz:.3, jar:.12, pause:.2, ask:1, yay:.25};
+const STARS = {intro:1, hello:.55, ch0:0, ch1:1, ch2:.3, ch3:.15, notice:.6, quiz:.3, jar:.12, pause:.2, ask:1, yay:.25};
 
 layer('intro', '<i class="aur a1"></i><i class="aur a2"></i><i class="aur a3"></i>');
 
@@ -832,6 +844,9 @@ layer('hello', many(20, () => { const s = R(16,95);
     x += w + R(0,6); }
   layer('ch1', `<i class="crescent"></i><svg class="wide city" viewBox="0 0 1200 260">${s}</svg>`);
 })();
+
+layer('ch3', many(26, () => { const e = ['💸','🪙','💸','✨','💵'][Math.random()*5|0];
+  return `<i class="cash" style="left:${R(0,96)}%;top:0;font-size:${R(16,34)|0}px;--r:${R(-300,300)|0}deg;opacity:${R(.45,.95).toFixed(2)};animation-duration:${R(8,16).toFixed(1)}s;animation-delay:-${R(0,16).toFixed(1)}s">${e}</i>`; }));
 
 layer('ch2', `<i class="sun"></i>
   <svg class="hills" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 120 C150 70 300 90 450 110 S750 60 900 95 S1100 80 1200 100 V200 H0Z" fill="#5a1f4a"/><path d="M0 150 C200 110 350 140 520 150 S850 110 1000 140 S1150 130 1200 135 V200 H0Z" fill="#2a0d2a"/></svg>`
@@ -890,7 +905,7 @@ CONFIG.chapters.forEach((c,i)=>{
     <div class="polaroid r" style="--rot:${c.rot};--d:.25s"><div class="tape"></div><div class="ph">${pic}</div><div class="cap">${c.caption}</div></div>
     <h2 class="r" style="--d:.7s">${c.title}</h2>
     <p class="lead r" style="--d:1.1s">${c.text}</p>
-    <button class="next r" style="--d:2s">${i<2?'next chapter →':'keep going →'}</button>`;
+    <button class="next r" style="--d:2s">${i<CONFIG.chapters.length-1?'next chapter →':'keep going →'}</button>`;
   sc.querySelector('.next').addEventListener('click', ()=>go(cur+1));
 });
 
@@ -1005,7 +1020,7 @@ const HOOKS = {
       $('#env').style.display='none'; const L=$('#letter'); L.style.display='block';
       L.innerHTML = (CONFIG.letterPhoto ? `<img class="lphoto" src="${CONFIG.letterPhoto}" alt="">` : '') + CONFIG.letter.map(p=>`<p>${p}</p>`).join('') +
         `<p class="sig">— ${CONFIG.from} 💗</p>
-         <span class="mini lend"><img src="photos/t/mirror.jpg" alt=""></span>
+         <span class="mini lend"><img src="photos/t/cafe2.jpg" alt=""></span>
          <p style="text-align:center"><button class="next" id="wallbtn" style="margin-top:14px">one last thing… 📸</button></p>`;
       $('#wallbtn').onclick = openWall;
       fireworksOn = false; setTimeout(()=>fireworksOn=true, 9000);
