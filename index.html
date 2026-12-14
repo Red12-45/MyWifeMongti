@@ -132,14 +132,14 @@
   }
   /* ---------- veil ---------- */
   #veil{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden}
-  #veil .half{position:absolute;top:-4%;height:108%;width:54%;
+  #veil .half{position:absolute;top:-4%;height:108%;width:58%;
     background-image:var(--lace),
       repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 10px,rgba(255,255,255,.24) 18px,rgba(255,240,248,.03) 30px),
       radial-gradient(120% 60% at 50% 50%,rgba(255,250,246,.35),transparent 70%),
       linear-gradient(180deg,rgba(255,240,246,.9),rgba(248,214,230,.84) 65%,rgba(255,232,240,.9));
     backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);animation:breathe 6s ease-in-out infinite}
-  #veil .left{left:0;transform-origin:0 0;box-shadow:inset -40px 0 50px -30px rgba(255,255,255,.6)}
-  #veil .right{right:0;transform-origin:100% 0;box-shadow:inset 40px 0 50px -30px rgba(255,255,255,.6);animation-delay:-3s}
+  #veil .left{left:-6%;transform-origin:0 0;box-shadow:inset -40px 0 50px -30px rgba(255,255,255,.6)}
+  #veil .right{right:-6%;transform-origin:100% 0;box-shadow:inset 40px 0 50px -30px rgba(255,255,255,.6);animation-delay:-3s}
   #veil .half::after{content:'';position:absolute;top:0;bottom:0;width:8px;
     background:radial-gradient(circle,rgba(255,246,225,1) 2.3px,rgba(255,215,150,.6) 3px,transparent 3.6px) center 0/8px 13px repeat-y}
   #veil .left::after{right:-3px} #veil .right::after{left:-3px}
